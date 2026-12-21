@@ -1,0 +1,8 @@
+ye hojy to docker compose up android-emulator ye run kr lana
+
+agr problem ay to Ai ko ye bta dana https://github.com/HQarroum/docker-android is k through emulator install karwa do wo guide kr dy ga
+or sub hojy ga i guess ye wala emulator light weight hota hai
+warna wo orignal wala 10 GB space leta
+ye shaid kuch MB mn  hojy
+over
+ok 
