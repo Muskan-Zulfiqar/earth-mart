@@ -29,19 +29,20 @@ Earth Mart is an in-progress Flutter application for browsing grocery products. 
 - Customer home screen with promotional banner and product sections
 - Sample grocery catalog grouped by category
 - Category selection to filter products
+- Text and voice search, combined with category and PKR price filters
 - Responsive product grid that adapts to available screen width
 - Loading, error, empty, and retry states for the product section
 - Material 3 theme and reusable category, product, and section widgets
 
 ### Planned
 
-- Functional product search, product details, and favorites
+- Product details and favorites
 - Cart, checkout, and order tracking
 - Customer and rider accounts with role-based experiences
 - Remote catalog and order services
 - Rider requests, delivery progress, maps, and cash collection
 
-> **Current scope:** Search, shopping actions, and bottom navigation are UI elements only; their interactions are not implemented yet.
+> **Current scope:** Search and product filters are functional. Shopping actions and bottom navigation are UI elements only; their interactions are not implemented yet.
 
 ## Screenshots
 
@@ -74,7 +75,14 @@ lib/
         │   └── home_screen.dart
         └── widgets/
             ├── category_chip.dart
+            ├── delivery_address_card.dart
+            ├── filter_sheet.dart
+            ├── filter_sheet_controls.dart
+            ├── home_header.dart
+            ├── home_search_bar.dart
             ├── product_card.dart
+            ├── promo_banner.dart
+            ├── promo_banner_content.dart
             └── section_header.dart
 ```
 
@@ -89,7 +97,7 @@ flowchart LR
     R -. "possible future data source" .-> B["Remote backend"]
 ```
 
-`HomeProductProvider` owns loading and category-selection state. The repository currently returns local sample products synchronously; the remote backend is not implemented.
+`HomeProductProvider` owns loading, text-search, category, and price-filter state. The repository currently returns local sample products synchronously; the remote backend is not implemented.
 
 ## API and data
 
@@ -116,9 +124,10 @@ Each `Product` contains:
 | `id` | `String` | Stable product identifier |
 | `name` | `String` | Display name |
 | `category` | `String` | Category label used by the home-screen filter |
-| `price` | `double` | Sample product price |
+| `price` | `double` | Sample product price in PKR |
 | `unit` | `String` | Package or quantity label |
-| `icon` | `IconData` | Product illustration icon |
+| `icon` | `IconData` | Fallback icon when the product image cannot load |
+| `imageAsset` | `String` | Bundled product image path |
 
 The provider exposes the currently filtered products, available categories, selected category, loading state, and any user-facing error message.
 
@@ -130,6 +139,7 @@ The provider exposes the currently filtered products, available categories, sele
 | Language | Dart (`^3.14.3`) |
 | UI | Material 3 |
 | State management | Provider (`ChangeNotifier`) |
+| Voice search | `speech_to_text` |
 | Data | Local sample data through `ProductRepository` |
 | Tests | `flutter_test` |
 

@@ -19,13 +19,22 @@ class ProductCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: Container(
-              color: colorScheme.primaryContainer,
-              alignment: Alignment.center,
-              child: Icon(
-                product.icon,
-                size: 64,
-                color: colorScheme.onPrimaryContainer,
+            child: ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(20),
+              ),
+              child: Image.asset(
+                product.imageAsset,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Container(
+                  color: colorScheme.primaryContainer,
+                  alignment: Alignment.center,
+                  child: Icon(
+                    product.icon,
+                    size: 64,
+                    color: colorScheme.onPrimaryContainer,
+                  ),
+                ),
               ),
             ),
           ),
@@ -52,7 +61,7 @@ class ProductCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        '\$${product.price.toStringAsFixed(2)}',
+                        'PKR ${product.price.toStringAsFixed(0)}',
                         style: theme.textTheme.titleMedium?.copyWith(
                           color: colorScheme.primary,
                         ),

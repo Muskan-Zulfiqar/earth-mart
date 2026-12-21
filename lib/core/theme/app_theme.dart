@@ -1,5 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Shared brand and feature colors used across the app.
+class AppColors {
+  AppColors._();
+
+  static const Color bannerStart = Color(0xFF3D8EDB);
+  static const Color bannerEnd = Color(0xFF174E92);
+  static const Color bannerText = Color(0xFFFFFFFF);
+  static const Color bannerSubtitle = Color(0xE6FFFFFF);
+  static const Color bannerChipBackground = Color(0x2EFFFFFF);
+  static const Color bannerPromoText = Color(0xFFD8FF9B);
+  static const Color bannerButton = Color(0xFF155B38);
+  static const headerSurface = Color(0xFFEAF1FF); // address card background
+  static const searchField = Color(0xFFE6EDF9); // search bar background
+  static const notificationDot = Color(0xFF1FA84F);
+  static const profileAvatar = Color(0xFF3784D8);
+  static const addressPinSurface = Color(0xFFFFFFFF);
+  static const addressPin = Color(0xFF315F9A);
+  static const deliveryTimeSurface = Color(0xFFDDF2E2);
+  static const deliveryTimeText = Color(0xFF237443);
+  static const micListening = Color(0xFF2E7D32);
+  static const searchDivider = Color(0xFFB8C2D3);
+}
+
 /// Defines the shared Material 3 theme for the Earth Mart app.
 class AppTheme {
   AppTheme._();

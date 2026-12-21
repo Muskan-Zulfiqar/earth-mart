@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../data/product_repository.dart';
 import '../models/product.dart';
 
-/// Manages product filtering and loading state for the home screen.
+/// Manages product search, filtering, and loading state for the home screen.
 class HomeProductProvider extends ChangeNotifier {
   HomeProductProvider({this._repository = const ProductRepository()}) {
     _loadProducts();
@@ -12,22 +12,51 @@ class HomeProductProvider extends ChangeNotifier {
   final ProductRepository _repository;
   List<Product> _products = const [];
   String _selectedCategory = 'All';
+  String _searchQuery = '';
+  double? _selectedMinPrice;
+  double? _selectedMaxPrice;
   bool _isLoading = true;
   String? _errorMessage;
 
   List<Product> get products => List.unmodifiable(_filteredProducts);
   String get selectedCategory => _selectedCategory;
+  String get searchQuery => _searchQuery;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
+  double get minimumPrice => _products.isEmpty
+      ? 0
+      : _products
+            .map((product) => product.price)
+            .reduce((lower, price) => price < lower ? price : lower);
+  double get maximumPrice {
+    if (_products.isEmpty) return 1;
+    final highestPrice = _products
+        .map((product) => product.price)
+        .reduce((higher, price) => price > higher ? price : higher);
+    return highestPrice > minimumPrice ? highestPrice : minimumPrice + 1;
+  }
+
+  double get selectedMinPrice => _selectedMinPrice ?? minimumPrice;
+  double get selectedMaxPrice => _selectedMaxPrice ?? maximumPrice;
 
   List<String> get categories =>
       List.unmodifiable(<String>{'All', ..._products.map((p) => p.category)});
 
   List<Product> get _filteredProducts {
-    if (_selectedCategory == 'All') return _products;
-    return _products
-        .where((product) => product.category == _selectedCategory)
-        .toList();
+    final query = _searchQuery.trim().toLowerCase();
+    final minPrice = _selectedMinPrice ?? minimumPrice;
+    final maxPrice = _selectedMaxPrice ?? maximumPrice;
+    return _products.where((product) {
+      final matchesCategory =
+          _selectedCategory == 'All' || product.category == _selectedCategory;
+      final matchesQuery =
+          query.isEmpty ||
+          product.name.toLowerCase().contains(query) ||
+          product.category.toLowerCase().contains(query);
+      final matchesPrice =
+          product.price >= minPrice && product.price <= maxPrice;
+      return matchesCategory && matchesQuery && matchesPrice;
+    }).toList();
   }
 
   void _loadProducts() {
@@ -46,6 +75,44 @@ class HomeProductProvider extends ChangeNotifier {
   void selectCategory(String category) {
     if (_selectedCategory == category) return;
     _selectedCategory = category;
+    notifyListeners();
+  }
+
+  void setSearchQuery(String query) {
+    if (_searchQuery == query) return;
+    _searchQuery = query;
+    notifyListeners();
+  }
+
+  void applyFilters({
+    required String category,
+    required double minPrice,
+    required double maxPrice,
+  }) {
+    final lowerPrice = minPrice <= maxPrice ? minPrice : maxPrice;
+    final upperPrice = minPrice <= maxPrice ? maxPrice : minPrice;
+    if (_selectedCategory == category &&
+        _selectedMinPrice == lowerPrice &&
+        _selectedMaxPrice == upperPrice) {
+      return;
+    }
+
+    _selectedCategory = category;
+    _selectedMinPrice = lowerPrice;
+    _selectedMaxPrice = upperPrice;
+    notifyListeners();
+  }
+
+  void resetFilters() {
+    if (_selectedCategory == 'All' &&
+        _selectedMinPrice == null &&
+        _selectedMaxPrice == null) {
+      return;
+    }
+
+    _selectedCategory = 'All';
+    _selectedMinPrice = null;
+    _selectedMaxPrice = null;
     notifyListeners();
   }
 

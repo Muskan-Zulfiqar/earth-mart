@@ -3,7 +3,11 @@ import 'package:provider/provider.dart';
 
 import '../providers/home_product_provider.dart';
 import '../widgets/category_chip.dart';
+import '../widgets/delivery_address_card.dart';
+import '../widgets/home_header.dart';
+import '../widgets/home_search_bar.dart';
 import '../widgets/product_card.dart';
+import '../widgets/promo_banner.dart';
 import '../widgets/section_header.dart';
 
 /// Customer home screen displaying categories, promotions, and products.
@@ -15,12 +19,41 @@ class HomeScreen extends StatelessWidget {
     final provider = context.watch<HomeProductProvider>();
 
     return Scaffold(
+      drawer: const Drawer(
+        child: SafeArea(
+          child: ListTile(
+            leading: Icon(Icons.eco_outlined),
+            title: Text('Earth Mart'),
+            subtitle: Text('Fresh groceries, delivered'),
+          ),
+        ),
+      ),
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-            const SliverToBoxAdapter(child: _HomeHeader()),
-            const SliverToBoxAdapter(child: _SearchField()),
-            const SliverToBoxAdapter(child: _PromotionCard()),
+            const SliverToBoxAdapter(child: HomeHeader()),
+            const SliverToBoxAdapter(
+              child: DeliveryAddressCard(
+                address: 'Home',
+                city: 'Islamabad, Pakistan',
+                deliveryTime: '30 mins',
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: HomeSearchBar(
+                initialQuery: provider.searchQuery,
+                onChanged: (query) =>
+                    context.read<HomeProductProvider>().setSearchQuery(query),
+              ),
+            ),
+            const SliverToBoxAdapter(
+              child: PromoBanner(
+                title: 'Fresh Summer Harvest!',
+                subtitle: 'Up to 35% OFF on Orchard Fresh Produce',
+                promoCode: 'EARTH35',
+                imageAsset: 'assets/images/banners/summer_harvest.png',
+              ),
+            ),
             SliverToBoxAdapter(child: _CategorySection(provider: provider)),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
@@ -30,126 +63,6 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: const _BottomNavigation(),
-    );
-  }
-}
-
-class _HomeHeader extends StatelessWidget {
-  const _HomeHeader();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Good morning',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text('Earth Mart', style: theme.textTheme.headlineMedium),
-              ],
-            ),
-          ),
-          IconButton(
-            onPressed: () {},
-            icon: const Badge(
-              smallSize: 8,
-              child: Icon(Icons.notifications_outlined),
-            ),
-            tooltip: 'Notifications',
-          ),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.shopping_bag_outlined),
-            tooltip: 'Shopping bag',
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SearchField extends StatelessWidget {
-  const _SearchField();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-      child: TextField(
-        decoration: const InputDecoration(
-          hintText: 'Search fresh groceries',
-          prefixIcon: Icon(Icons.search),
-        ),
-        onChanged: (_) {},
-      ),
-    );
-  }
-}
-
-class _PromotionCard extends StatelessWidget {
-  const _PromotionCard();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Card(
-        color: colorScheme.primaryContainer,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Fresh & Organic',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: colorScheme.onPrimaryContainer,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Get 20% off on your first order',
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        color: colorScheme.onPrimaryContainer,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: () {},
-                      child: const Text('Shop now'),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(
-                Icons.energy_savings_leaf_outlined,
-                size: 72,
-                color: colorScheme.primary,
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
