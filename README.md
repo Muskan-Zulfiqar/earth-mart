@@ -1,17 +1,187 @@
-# earthmart_app
+<div align="center">
 
-A new Flutter project.
+# Earth Mart
 
-## Getting Started
+### A fresh, friendly grocery shopping experience — built with Flutter.
 
-This project is a starting point for a Flutter application.
+Earth Mart is a grocery app concept currently focused on a polished customer home screen. It demonstrates a feature-first Flutter structure, Provider state management, and local sample data behind a repository.
 
-A few resources to get you started if this is your first Flutter project:
+[![Flutter](https://img.shields.io/badge/Flutter-app-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14.3%2B-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Provider](https://img.shields.io/badge/State-Provider-2E7D32)](https://pub.dev/packages/provider)
+[![Material 3](https://img.shields.io/badge/UI-Material%203-6750A4)](https://m3.material.io/)
+[![Status](https://img.shields.io/badge/Status-In%20development-orange)](#roadmap)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+[Features](#features) · [Screenshots](#screenshots) · [Architecture](#architecture) · [API and data](#api-and-data) · [Getting started](#getting-started)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+</div>
+
+---
+
+## Overview
+
+Earth Mart is an in-progress Flutter application for browsing grocery products. The current build delivers the customer home experience with sample products; authentication, checkout, backend services, and the rider experience are future work.
+
+## Features
+
+### Implemented
+
+- Customer home screen with promotional banner and product sections
+- Sample grocery catalog grouped by category
+- Category selection to filter products
+- Responsive product grid that adapts to available screen width
+- Loading, error, empty, and retry states for the product section
+- Material 3 theme and reusable category, product, and section widgets
+
+### Planned
+
+- Functional product search, product details, and favorites
+- Cart, checkout, and order tracking
+- Customer and rider accounts with role-based experiences
+- Remote catalog and order services
+- Rider requests, delivery progress, maps, and cash collection
+
+> **Current scope:** Search, shopping actions, and bottom navigation are UI elements only; their interactions are not implemented yet.
+
+## Screenshots
+
+Screenshots are not included in the repository yet. Once captured, add them under `docs/screenshots/` and embed them here. For example:
+
+```markdown
+![Earth Mart customer home screen](docs/screenshots/customer-home.png)
+```
+
+## Architecture
+
+The code is organized by feature. The customer home feature owns its product model, provider, repository, screen, and reusable widgets.
+
+```text
+lib/
+├── app.dart
+├── main.dart
+├── core/
+│   └── theme/
+│       └── app_theme.dart
+└── customer/
+    └── home/
+        ├── data/
+        │   └── product_repository.dart
+        ├── models/
+        │   └── product.dart
+        ├── providers/
+        │   └── home_product_provider.dart
+        ├── screens/
+        │   └── home_screen.dart
+        └── widgets/
+            ├── category_chip.dart
+            ├── product_card.dart
+            └── section_header.dart
+```
+
+### Data flow
+
+```mermaid
+flowchart LR
+    U["Home screen and widgets"] -->|"watch / read"| P["HomeProductProvider"]
+    P -->|"fetchProducts()"| R["ProductRepository"]
+    R --> D["Local sample products"]
+    P -->|"notifyListeners()"| U
+    R -. "possible future data source" .-> B["Remote backend"]
+```
+
+`HomeProductProvider` owns loading and category-selection state. The repository currently returns local sample products synchronously; the remote backend is not implemented.
+
+## API and data
+
+### Remote API
+
+There is no HTTP or Firebase API in the current app, so there are no endpoints, credentials, or backend setup steps required. The repository is the local data boundary intended to make a future data-source change easier.
+
+### Local product repository
+
+`ProductRepository.fetchProducts()` returns the sample catalog used by `HomeProductProvider`.
+
+```dart
+class ProductRepository {
+  const ProductRepository();
+
+  List<Product> fetchProducts();
+}
+```
+
+Each `Product` contains:
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | `String` | Stable product identifier |
+| `name` | `String` | Display name |
+| `category` | `String` | Category label used by the home-screen filter |
+| `price` | `double` | Sample product price |
+| `unit` | `String` | Package or quantity label |
+| `icon` | `IconData` | Product illustration icon |
+
+The provider exposes the currently filtered products, available categories, selected category, loading state, and any user-facing error message.
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Framework | Flutter |
+| Language | Dart (`^3.14.3`) |
+| UI | Material 3 |
+| State management | Provider (`ChangeNotifier`) |
+| Data | Local sample data through `ProductRepository` |
+| Tests | `flutter_test` |
+
+## Getting started
+
+### Prerequisites
+
+- Flutter SDK with Dart `3.14.3` or later in the `3.x` series
+- Android Studio and an Android SDK, or Xcode for iOS development
+- An emulator/simulator or a connected device
+
+Check your local setup with:
+
+```bash
+flutter doctor
+```
+
+### Install and run
+
+```bash
+git clone https://github.com/Muskan-Zulfiqar/earth-mart.git
+cd earth-mart
+flutter pub get
+flutter run
+```
+
+To select a specific connected device:
+
+```bash
+flutter devices
+flutter run -d <device-id>
+```
+
+### Analyze and test
+
+```bash
+flutter analyze
+flutter test
+```
+
+## Roadmap
+
+- [x] Flutter app shell, theme, and Provider setup
+- [x] Customer home screen backed by local sample products
+- [x] Category filtering and responsive product grid
+- [ ] Functional search and product details
+- [ ] Favorites, cart, and checkout
+- [ ] Authentication and customer/rider roles
+- [ ] Remote product and order data
+- [ ] Rider delivery workflow
+- [ ] Add app screenshots and expand automated tests
+
+## Author
+
+**Muskan Zulfiqar** · [GitHub](https://github.com/Muskan-Zulfiqar)
