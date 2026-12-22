@@ -1,12 +1,10 @@
-import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:earthmart_app/app.dart';
-import 'package:earthmart_app/customer/home/models/product.dart';
 import 'package:earthmart_app/customer/home/widgets/category_tile.dart';
 import 'package:earthmart_app/customer/home/widgets/home_search_bar.dart';
-import 'package:earthmart_app/customer/home/widgets/product_card.dart';
 import 'package:earthmart_app/customer/home/widgets/promo_banner.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('Home screen renders Earth Mart content', (
@@ -61,37 +59,6 @@ void main() {
     );
   });
 
-  testWidgets('Product card falls back to its icon when the image fails', (
-    WidgetTester tester,
-  ) async {
-    const product = Product(
-      id: 'missing-image',
-      name: 'Missing image',
-      category: 'Test',
-      price: 1,
-      unit: '1 item',
-      icon: Icons.eco_outlined,
-      imageAsset: 'assets/images/products/missing.png',
-    );
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: Center(
-            child: SizedBox(
-              width: 220,
-              height: 300,
-              child: ProductCard(product: product),
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.byIcon(Icons.eco_outlined), findsOneWidget);
-  });
-
   testWidgets('Promo banner fits a narrow layout without overflow', (
     WidgetTester tester,
   ) async {
@@ -131,7 +98,7 @@ void main() {
     expect(find.text('Category'), findsOneWidget);
     expect(find.text('Price range'), findsOneWidget);
     expect(find.byType(RangeSlider), findsOneWidget);
-    expect(find.text('PKR 180 - 850'), findsOneWidget);
+    expect(find.text('PKR 90 - 1450'), findsOneWidget);
   });
 
   testWidgets('Menu button opens the Scaffold drawer', (

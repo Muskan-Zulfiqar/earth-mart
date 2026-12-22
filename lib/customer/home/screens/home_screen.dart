@@ -134,13 +134,15 @@ class _ProductSection extends StatelessWidget {
             return SliverGrid(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: columns,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                childAspectRatio: 0.72,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 0.62,
               ),
               delegate: SliverChildBuilderDelegate(
-                (context, index) =>
-                    ProductCard(product: provider.products[index]),
+                (context, index) => ProductCard(
+                  product: provider.products[index],
+                  onAdd: () {},
+                ),
                 childCount: provider.products.length,
               ),
             );

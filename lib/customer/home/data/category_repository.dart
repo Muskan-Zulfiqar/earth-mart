@@ -9,12 +9,12 @@ class CategoryRepository {
       Category(
         id: 'fruits',
         name: 'Fruits',
-        imageAsset: 'assets/images/categories/fruits.png',
+        imageAsset: 'assets/images/categories/fruits.jpg',
       ),
       Category(
         id: 'vegetables',
         name: 'Vegetables',
-        imageAsset: 'assets/images/categories/vegetables.png',
+        imageAsset: 'assets/images/categories/vegetables.jpg',
       ),
       Category(
         id: 'dairy-eggs',
