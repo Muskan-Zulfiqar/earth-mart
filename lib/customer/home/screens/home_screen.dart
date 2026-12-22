@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/home_product_provider.dart';
-import '../widgets/category_chip.dart';
+import '../widgets/category_section.dart';
 import '../widgets/delivery_address_card.dart';
 import '../widgets/home_header.dart';
 import '../widgets/home_search_bar.dart';
@@ -54,7 +54,21 @@ class HomeScreen extends StatelessWidget {
                 imageAsset: 'assets/images/banners/summer_harvest.png',
               ),
             ),
-            SliverToBoxAdapter(child: _CategorySection(provider: provider)),
+            SliverToBoxAdapter(
+              child: CategorySection(
+                categories: provider.categoryItems,
+                selectedCategory: provider.selectedCategory,
+                onCategoryTap: (category) {
+                  final homeProvider = context.read<HomeProductProvider>();
+                  homeProvider.selectCategory(
+                    homeProvider.selectedCategory == category
+                        ? 'All'
+                        : category,
+                  );
+                },
+                onSeeAll: () {},
+              ),
+            ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
               sliver: _ProductSection(provider: provider),
@@ -63,44 +77,6 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: const _BottomNavigation(),
-    );
-  }
-}
-
-class _CategorySection extends StatelessWidget {
-  const _CategorySection({required this.provider});
-
-  final HomeProductProvider provider;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
-          child: SectionHeader(title: 'Categories'),
-        ),
-        SizedBox(
-          height: 48,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            itemCount: provider.categories.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
-            itemBuilder: (context, index) {
-              final category = provider.categories[index];
-              return CategoryChip(
-                label: category,
-                selected: provider.selectedCategory == category,
-                onTap: () => context.read<HomeProductProvider>().selectCategory(
-                  category,
-                ),
-              );
-            },
-          ),
-        ),
-      ],
     );
   }
 }

@@ -6,7 +6,11 @@ void main() {
     final provider = HomeProductProvider();
 
     provider.setSearchQuery('milk');
-    provider.applyFilters(category: 'Dairy', minPrice: 200, maxPrice: 300);
+    provider.applyFilters(
+      category: 'Dairy & Eggs',
+      minPrice: 200,
+      maxPrice: 300,
+    );
 
     expect(provider.products.map((product) => product.id), ['milk']);
 
@@ -17,7 +21,11 @@ void main() {
   test('resetting filters preserves the current search query', () {
     final provider = HomeProductProvider();
     provider.setSearchQuery('bread');
-    provider.applyFilters(category: 'Dairy', minPrice: 200, maxPrice: 300);
+    provider.applyFilters(
+      category: 'Dairy & Eggs',
+      minPrice: 200,
+      maxPrice: 300,
+    );
 
     provider.resetFilters();
 

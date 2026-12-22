@@ -21,6 +21,7 @@ class AppColors {
   static const deliveryTimeText = Color(0xFF237443);
   static const micListening = Color(0xFF2E7D32);
   static const searchDivider = Color(0xFFB8C2D3);
+  static const categorySelectedBorder = Color(0xFF3784D8);
 }
 
 /// Defines the shared Material 3 theme for the Earth Mart app.

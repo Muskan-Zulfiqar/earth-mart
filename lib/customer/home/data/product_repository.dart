@@ -38,7 +38,7 @@ class ProductRepository {
       Product(
         id: 'milk',
         name: 'Fresh Milk',
-        category: 'Dairy',
+        category: 'Dairy & Eggs',
         price: 250,
         unit: '1 litre',
         icon: Icons.local_drink_outlined,

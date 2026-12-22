@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:earthmart_app/app.dart';
 import 'package:earthmart_app/customer/home/models/product.dart';
+import 'package:earthmart_app/customer/home/widgets/category_tile.dart';
 import 'package:earthmart_app/customer/home/widgets/home_search_bar.dart';
 import 'package:earthmart_app/customer/home/widgets/product_card.dart';
 import 'package:earthmart_app/customer/home/widgets/promo_banner.dart';
@@ -32,6 +33,32 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Category tile selects and toggles off on a second tap', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const EarthMartApp());
+    await tester.pumpAndSettle();
+
+    final fruitsTile = find.byKey(const ValueKey('category-fruits'));
+    expect(fruitsTile, findsOneWidget);
+    await tester.ensureVisible(fruitsTile);
+    await tester.pumpAndSettle();
+    await tester.tap(fruitsTile);
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<CategoryTile>(find.byType(CategoryTile).first).selected,
+      isTrue,
+    );
+    await tester.tap(fruitsTile);
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.widget<CategoryTile>(find.byType(CategoryTile).first).selected,
+      isFalse,
+    );
   });
 
   testWidgets('Product card falls back to its icon when the image fails', (

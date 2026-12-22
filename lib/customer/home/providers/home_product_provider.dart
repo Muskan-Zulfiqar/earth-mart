@@ -1,16 +1,24 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' hide Category;
 
+import '../data/category_repository.dart';
 import '../data/product_repository.dart';
+import '../models/category.dart';
 import '../models/product.dart';
 
 /// Manages product search, filtering, and loading state for the home screen.
 class HomeProductProvider extends ChangeNotifier {
-  HomeProductProvider({this._repository = const ProductRepository()}) {
+  HomeProductProvider({
+    this._repository = const ProductRepository(),
+    this._categoryRepository = const CategoryRepository(),
+  }) {
+    _categoryItems = _categoryRepository.fetchCategories();
     _loadProducts();
   }
 
   final ProductRepository _repository;
+  final CategoryRepository _categoryRepository;
   List<Product> _products = const [];
+  List<Category> _categoryItems = const [];
   String _selectedCategory = 'All';
   String _searchQuery = '';
   double? _selectedMinPrice;
@@ -19,6 +27,7 @@ class HomeProductProvider extends ChangeNotifier {
   String? _errorMessage;
 
   List<Product> get products => List.unmodifiable(_filteredProducts);
+  List<Category> get categoryItems => List.unmodifiable(_categoryItems);
   String get selectedCategory => _selectedCategory;
   String get searchQuery => _searchQuery;
   bool get isLoading => _isLoading;
@@ -39,8 +48,10 @@ class HomeProductProvider extends ChangeNotifier {
   double get selectedMinPrice => _selectedMinPrice ?? minimumPrice;
   double get selectedMaxPrice => _selectedMaxPrice ?? maximumPrice;
 
-  List<String> get categories =>
-      List.unmodifiable(<String>{'All', ..._products.map((p) => p.category)});
+  List<String> get categories => List.unmodifiable(<String>{
+    'All',
+    ..._categoryItems.map((category) => category.name),
+  });
 
   List<Product> get _filteredProducts {
     final query = _searchQuery.trim().toLowerCase();

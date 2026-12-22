@@ -66,8 +66,10 @@ lib/
 └── customer/
     └── home/
         ├── data/
+        │   ├── category_repository.dart
         │   └── product_repository.dart
         ├── models/
+        │   ├── category.dart
         │   └── product.dart
         ├── providers/
         │   └── home_product_provider.dart
@@ -75,6 +77,8 @@ lib/
         │   └── home_screen.dart
         └── widgets/
             ├── category_chip.dart
+            ├── category_section.dart
+            ├── category_tile.dart
             ├── delivery_address_card.dart
             ├── filter_sheet.dart
             ├── filter_sheet_controls.dart
